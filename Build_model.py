@@ -13,7 +13,8 @@ def build_model(len_chars, shape_inp_img):
     x = []
     for layer in base_model.layers:
         if layer.name == "block6a_expand_activation":
-            x = lr.Reshape(target_shape=((layer.output_shape[1], int(layer.output_shape[2] * layer.output_shape[3]))))(
+            out_shape = layer.get_output_shape_at(0)
+            x = lr.Reshape(target_shape=((out_shape[1], int(out_shape[2] * out_shape[3]))))(
                 layer.output)
             break
 
